@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>FITLOG — Workout Accountability</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FIT<span class="lime">LOG</span><small>WORKOUT ACCOUNTABILITY</small></span></a>
+      <nav>
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#calendar-section"><span>▦</span> Workout Calendar</a>
+        <a class="nav-link" href="#accountability"><span>◉</span> Accountability</a>
+        <a class="nav-link" href="#history"><span>≡</span> Workout History</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="goal-card"><span class="eyebrow">WEEKLY TARGET</span><strong>05 <small>/ 05</small></strong><div class="goal-line"><i></i></div><p>Consistency over perfection.</p></div>
+        <p class="sidebar-note">SHOW UP. CHECK IN. REPEAT.</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR PERSONAL FITNESS SYSTEM</span><h1>Let's get <span class="lime">stronger.</span></h1></div>
+        <div class="topbar-right"><span class="today-pill" id="todayLabel">TODAY</span><button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="muted">YOUR ROUTINE, YOUR RESPONSIBILITY.</p><h2 id="greeting">One session at a time.</h2><p class="muted small">Five scheduled sessions. One promise to yourself.</p></div>
+        <div class="week-target"><span class="eyebrow">THIS WEEK</span><strong id="weekProgressText">0<span>/5</span></strong><span class="muted small">sessions completed</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon lime-bg">✓</span><span class="eyebrow">COMPLETED</span><strong id="totalCompleted">0</strong><small>total sessions</small></article>
+        <article class="stat-card"><span class="stat-icon red-bg">!</span><span class="eyebrow">MISSED</span><strong id="totalMissed">0</strong><small>missed sessions</small></article>
+        <article class="stat-card"><span class="stat-icon blue-bg">↗</span><span class="eyebrow">CURRENT STREAK</span><strong id="currentStreak">0 <small>days</small></strong><small>scheduled sessions in a row</small></article>
+        <article class="stat-card"><span class="stat-icon yellow-bg">%</span><span class="eyebrow">COMPLETION RATE</span><strong id="completionRate">0%</strong><small>completed / due sessions</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel calendar-panel" id="calendar-section">
+          <div class="panel-heading"><div><span class="eyebrow">STAY ON TRACK</span><h2>Workout calendar</h2></div><div class="month-controls"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthLabel"></strong><button id="nextMonth" aria-label="Next month">›</button></div></div>
+          <div class="calendar-legend"><span><i class="dot completed"></i> Completed</span><span><i class="dot missed"></i> Missed</span><span><i class="dot pending"></i> Pending / upcoming</span><span><i class="dot rest"></i> Rest day</span></div>
+          <div class="calendar" id="calendar"></div>
+          <div class="selected-day" id="selectedDay">
+            <div><span class="eyebrow">SELECTED DAY</span><h3>Choose a date</h3><p class="muted small">Select a calendar date to check in.</p></div>
+          </div>
+        </article>
+
+        <aside class="right-column">
+          <article class="panel today-panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR SCHEDULE</span><h2>This week's plan</h2></div><span class="live-dot">● LIVE</span></div>
+            <div class="schedule-list" id="scheduleList"></div>
+          </article>
+          <article class="panel accountability-panel" id="accountability">
+            <div class="panel-heading"><div><span class="eyebrow">OWN YOUR COMMITMENT</span><h2>Accountability</h2></div><span class="warning-mark">!</span></div>
+            <p class="muted small">Your weekly consequence is based on the number of missed sessions.</p>
+            <div class="penalty-current" id="penaltyCurrent">No missed sessions. Keep it up.</div>
+            <a class="text-link" href="#history">View workout history →</a>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR RECORD</span><h2>Recent workout history</h2></div><button class="outline-button" id="exportBtn">↓ Export CSV</button></div>
+        <div class="history-table-wrap"><table><thead><tr><th>DATE</th><th>SESSION</th><th>STATUS</th><th>NOTE</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      </section>
+      <footer>FITLOG <span>•</span> BUILT FOR CONSISTENCY <span class="footer-right">YOUR DATA IS SAVED IN THIS BROWSER</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal"><button class="modal-close" data-close="settingsModal">×</button><span class="eyebrow">PREFERENCES</span><h2>Settings</h2><label for="userName">Your name</label><input id="userName" type="text" maxlength="32" placeholder="e.g. Alex"><p class="muted small">Your workout schedule is fixed: Monday, Wednesday, Friday = Strength; Tuesday, Thursday = Cardio.</p><div class="modal-actions"><button class="primary-button" id="saveSettings">Save settings</button><button class="danger-link" id="resetData">Reset all data</button></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
